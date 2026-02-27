@@ -1,0 +1,421 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "job-tailor",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -1120,
+        0
+      ],
+      "id": "b129d21b-f332-4e15-adb5-131adc5a005a",
+      "name": "Webhook",
+      "webhookId": "a82fbd37-4c8a-42a9-b604-761553d6b57c"
+    },
+    {
+      "parameters": {
+        "url": "https://jsearch.p.rapidapi.com/search",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "query",
+              "value": "={{ $json.body.role }} "
+            },
+            {
+              "name": "num_pages",
+              "value": "1"
+            },
+            {
+              "name": "country",
+              "value": "us"
+            },
+            {
+              "name": "date_posted",
+              "value": "week"
+            },
+            {
+              "name": "remote_jobs_only",
+              "value": "false"
+            },
+            {
+              "name": "employment_types",
+              "value": "FULLTIME"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-RapidAPI-Key",
+              "value": "={{ $env.RAPIDAPI_KEY }}"
+            },
+            {
+              "name": "X-RapidHost-Host",
+              "value": "jsearch.p.rapidapi.com"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -400,
+        0
+      ],
+      "id": "a50ad9ca-bd0a-4a75-bff6-203bcc652079",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f1986e64-382f-458d-8d6a-6b3fdcc29357",
+              "name": "baseResume",
+              "value": "Arav Pandey +1-617-356-4517 | pandey.ara@northeastern.edu | LinkedIn | GitHub Northeastern University Boston, MA Master’s in Data Analytics Engineering Expected May 2026 Technical Skills Languages: Python, Go, Rust, JavaScript, TypeScript, SQL, HTML/CSS Frameworks: React, Next.js, FastAPI, Flask, Node.js, Django, LangChain, LangGraph ML/AI: PyTorch, TensorFlow, Scikit-learn, AIF360, XGBoost, Keras, BERT, spaCy, NLTK, Gensim, Pandas Data & Warehousing: PostgreSQL, MongoDB, ETL/ELT Pipelines, Pinecone, Snowflake, Spark DevOps & Cloud: Docker, Kubernetes (GKE), GCP, Linux/Unix, AWS (S3, EC2, RDS, BedRock, Sage- Maker), GitHub Actions, CI/CD, Terraform, Git Experience Wipro Aug. 2023 – Dec. 2023 Software Developer Intern • Integrated Eazypay payment gateway with ICICI Bank APIs using RESTful services and OAuth 2.0 authentication; implemented webhook handlers, retry logic, and comprehensive error handling for 10K+ daily transactions. • Optimized transaction processing by 20% through PostgreSQL query optimization (indexing, connec- tion pooling with 50 max connections), and Redis caching for frequent lookups reducing database load by 35% during peak traffic. • Collaborated with ICICI Bank’s technical team to debug API integration issues and ensure PCI-DSS compliance; implemented encryption standards (AES-256 at rest, TLS 1.3 in transit) for secure pay- ment data handling. Persistent Systems May 2023 – Jun. 2023 Data Scientist Intern • Engineered data preprocessing pipelines using Pandas processing 50K+ customer records; imple- mented outlier detection, feature engineering (RFM analysis, interaction terms), and SMOTE for class imbalance handling. • Built customer churn prediction ensemble (Random Forest, Logistic Regression) achieving 85% ac- curacy and 0.78 weighted F1; performed GridSearchCV hyperparameter tuning with 5-fold stratified cross-validation and SHAP analysis for model interpretability. • Deployed models to AWS SageMaker with Docker containerization and FastAPI endpoints; imple- mented CloudWatch monitoring, auto-scaling, and collaborated with DevOps team on CI/CD pipeline for automated model retraining. Projects BiasGuard - Enterprise AI Fairness Platform | React, LangGraph, AIF360, MLflow GitHub • EngineeredproductionmonitoringplatformwithFastAPIbackendandReact/TypeScriptfrontend;pro- cesses predictions via RESTful APIs, computes 7 AIF360 fairness metrics (disparate impact, statistical parity, equal opportunity), and broadcasts real-time WebSocket alerts for CFPB compliance violations. • Architected LangGraph-based compliance agent combining RAG and CAG systems to answer regu- latory questions; integrated Pinecone vector database with 838 CFPB/EEOC regulation chunks while maintaining real-time access to user-specific model data and bias violations through custom tool nodes. • Deployed on Google Kubernetes Engine with PostgreSQL Cloud SQL, Redis for session management and caching, and automated GitHub Actions CI/CD pipeline; implemented Docker containerization, SealedSecrets for credential encryption, Alembic database migrations, and multi-environment deploy- ments (dev/staging/prod) with rolling updates for zero-downtime releases. EchoAI - Sentiment Analysis & Response Platform | BERT, NLP, Cloud Run GitHub • Engineered scalable ETL pipeline integrating Apify API for multi-platform review aggregation (Google Maps, TripAdvisor) with automated data quality checks, stratified sampling for class balancing (Ran- dom Undersampling) and GCS-triggered retraining workflows processing 6,336 reviews. • Fine-tuned BERT-base transformer (110M parameters) achieving 72% weighted F1 on 5-class senti- ment classification; designed hybrid ABSA architecture combining spaCy NER with DistilBERT contex- tual embeddings for aspect-level sentiment extraction across 5 dimensions, enabling conflict detection and multi-aspect response synthesis with 90% edge-case accuracy. • Deployed production MLOps infrastructure automating end-to-end ML lifecycle from data ingestion through model training, validation, and deployment; implemented GitHub Actions CI/CD with quality gates, Docker containerization, and Cloud Run deployment achieving sub-2-second inference latency.",
+              "type": "string"
+            },
+            {
+              "id": "6e724aa2-7b2e-446e-91c9-e497e3b1a453",
+              "name": "=jobDescription",
+              "value": "={{ $json.job_description }}",
+              "type": "string"
+            },
+            {
+              "id": "0a619dcd-5211-46cd-933e-71bb5a35fb53",
+              "name": "=jobTitle",
+              "value": "={{ $json.job_title }} ",
+              "type": "string"
+            },
+            {
+              "id": "8d36e068-1a8c-43d5-8766-84e1f6736da2",
+              "name": "=companyName",
+              "value": "={{ $json.employer_name }}",
+              "type": "string"
+            },
+            {
+              "id": "1985589b-baff-4be7-8e78-6b3dfbe65204",
+              "name": "applyLink",
+              "value": "={{ $json.job_apply_link }} ",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        192,
+        0
+      ],
+      "id": "fccd4a64-10f0-473a-a0ce-01207e91fe32",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\nconst results = $input.first().json.data;\n\n// Take only the first 10 jobs max\nconst limited = results.slice(0, 5);\n\nreturn limited.map(job => ({\n  json: {\n    job_description: job.job_description,\n    job_title: job.job_title,\n    employer_name: job.employer_name,\n    job_apply_link: job.job_apply_link,\n    job_location: job.job_location || \"\",\n    job_posted_at: job.job_posted_at || \"\"\n  }\n}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -192,
+        128
+      ],
+      "id": "1d2c0e08-cbca-470b-99f1-982f4b10873e",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\n\nconst filtered = items.filter(item => {\n  const desc = (item.json.job_description || \"\").toLowerCase();\n  const title = (item.json.job_title || \"\").toLowerCase();\n  \n  // Skip jobs requiring active security clearance\n  if (desc.includes(\"active ts/sci\") || desc.includes(\"active top secret\") || \n      desc.includes(\"polygraph\") || desc.includes(\"must possess\") && desc.includes(\"clearance\")) {\n    return false;\n  }\n  \n  // Skip if citizenship is explicitly required (not just mentioned in EEO section)\n  const citizenshipRequired = \n    desc.includes(\"us citizenship required\") || \n    desc.includes(\"u.s. citizenship required\") ||\n    desc.includes(\"must be a us citizen\") ||\n    desc.includes(\"must be a u.s. citizen\") ||\n    desc.includes(\"this position requires\") && desc.includes(\"us citizen\");\n  \n  if (citizenshipRequired) {\n    return false;\n  }\n  \n  // Skip director/VP level\n  if (title.includes(\"director\") || title.includes(\"vice president\") || title.includes(\"vp \")) {\n    return false;\n  }\n  \n  return true;\n});\n\nif (filtered.length === 0) {\n  return items.slice(0, 3);\n}\n\nreturn filtered;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -16,
+        144
+      ],
+      "id": "61a1dfde-8785-42e7-bca2-6b8b2cfbc872",
+      "name": "Code in JavaScript2"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1SzDtkicGDXj8TJQaMIsKmsF9PIqhQ_Ifd2CoMzVW8d4",
+          "mode": "list",
+          "cachedResultName": "Jobs Application Tracker",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1SzDtkicGDXj8TJQaMIsKmsF9PIqhQ_Ifd2CoMzVW8d4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1SzDtkicGDXj8TJQaMIsKmsF9PIqhQ_Ifd2CoMzVW8d4/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Date": "={{ $now.format('yyyy-MM-dd') }}",
+            "Role": "={{ $json.Role }}",
+            "Apply Link": "={{ $json[\"Apply Link\"] }}",
+            "Status": "To Apply",
+            "Company": "={{ $json.Company }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Role",
+              "displayName": "Role",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Apply Link",
+              "displayName": "Apply Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        720,
+        -192
+      ],
+      "id": "c7bdf86c-3f6d-480e-a35c-19b628803565",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "fAJqcTDV3TzzfIkE",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "pandey.ara@northeastern.edu",
+        "subject": "={{ $json.Role + ' at ' + $json.Company + ' - Tailored Resume' }}",
+        "emailType": "text",
+        "message": "={{ '<h2>' + $json.Role + ' at ' + $json.Company + '</h2>' + '<p><strong>APPLY HERE:</strong> <a href=\"' + $json[\"Apply Link\"] + '\">' + $json[\"Apply Link\"] + '</a></p>' + '<hr>' + '<h3>RESUME</h3>' + '<pre style=\"font-family: Arial; font-size: 12px; white-space: pre-wrap;\">' + $json.resume + '</pre>' + '<hr>' + '<h3>COVER LETTER</h3>' + '<pre style=\"font-family: Arial; font-size: 12px; white-space: pre-wrap;\">' + $json.coverLetter + '</pre>' }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        960,
+        144
+      ],
+      "id": "b3358753-81b3-4da2-aca8-e3ce9eee2af7",
+      "name": "Send a message",
+      "webhookId": "bfec8cc4-10c7-4667-8347-889e4bff8f32",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "I5E7YY7HiVDBZzZT",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst results = [];\n\nconst latexTemplate = `\\\\\\\\documentclass[11pt,a4paper]{article}\n\\\\\\\\usepackage[utf8]{inputenc}\n\\\\\\\\usepackage[T1]{fontenc}\n\\\\\\\\usepackage{charter}\n\\\\\\\\usepackage{geometry}\n\\\\\\\\usepackage{enumitem}\n\\\\\\\\usepackage{hyperref}\n\\\\\\\\usepackage{xcolor}\n\\\\\\\\usepackage{titlesec}\n\n\\\\\\\\geometry{left=0.7in, right=0.7in, top=0.10in, bottom=0.26in}\n\\\\\\\\setlength{\\\\\\\\parindent}{0pt}\n\\\\\\\\setlength{\\\\\\\\parskip}{0pt}\n\\\\\\\\pagestyle{empty}\n\n\\\\\\\\definecolor{headercolor}{RGB}{20,20,20}\n\\\\\\\\definecolor{linkcolor}{RGB}{0,102,204}\n\n\\\\\\\\hypersetup{\n    colorlinks=true,\n    linkcolor=linkcolor,\n    urlcolor=linkcolor,\n}\n\n\\\\\\\\titleformat{\\\\\\\\section}\n    {\\\\\\\\large\\\\\\\\bfseries\\\\\\\\color{headercolor}}\n    {}{0em}{}[\\\\\\\\titlerule]\n\\\\\\\\titlespacing*{\\\\\\\\section}{0pt}{4.5pt}{2pt}\n\n\\\\\\\\newcommand{\\\\\\\\resumeSubheading}[4]{\n    \\\\\\\\vspace{0.5pt}\n    \\\\\\\\textbf{#1} \\\\\\\\hfill \\\\\\\\textit{#2} \\\\\\\\\\\\\\\\\n    \\\\\\\\textbf{\\\\\\\\textit{#3}} \\\\\\\\hfill #4\n    \\\\\\\\vspace{-3pt}\n}\n\n\\\\\\\\newcommand{\\\\\\\\resumeProjectHeading}[2]{\n    \\\\\\\\vspace{0.5pt}\n    \\\\\\\\textbf{#1} \\\\\\\\hfill #2\n    \\\\\\\\vspace{-3pt}\n}\n\n\\\\\\\\begin{document}\n% HEADER, EDUCATION, TECHNICAL SKILLS, EXPERIENCE, PROJECTS - FILL WITH TAILORED CONTENT\n\\\\\\\\end{document}`;\n\nfor (const item of items) {\n  try {\n    const response = await this.helpers.httpRequest({\n      method: \"POST\",\n      url: \"https://api.openai.com/v1/chat/completions\",\n      headers: {\n        \"Authorization\": \"Bearer \" + $env.OPENAI_API_KEY,\n        \"Content-Type\": \"application/json\"\n      },\n      body: {\n        model: \"gpt-5-mini\",\n        max_completion_tokens: 5000,\n        messages: [\n          {\n            role: \"system\",\n            content: \"You are an expert resume tailor who outputs valid LaTeX code. You will be given a base resume, a job description, and a LaTeX template. Your job is to tailor the resume content for the specific role while keeping the EXACT LaTeX template structure, commands, and formatting unchanged. Rules: 1) Keep all information truthful - only reorder, rephrase, and emphasize existing experience. 2) Mirror keywords from the JD naturally. 3) Quantify achievements where possible. 4) You may reorder bullet points and adjust emphasis but do NOT change the LaTeX document structure, preamble, custom commands, or formatting. 5) Output ONLY the complete LaTeX document - no markdown, no explanation, no code fences. 6) After the LaTeX document, add a line of exactly 10 dashes (----------) then write a 3-paragraph cover letter in plain text. 7) Do not use emojis anywhere. 8) The resume MUST fit on one page.\"\n          },\n          {\n            role: \"user\",\n            content: \"LATEX TEMPLATE:\\n\" + latexTemplate + \"\\n\\nBASE RESUME:\\n\" + item.json.baseResume + \"\\n\\nJOB DESCRIPTION:\\n\" + item.json.jobDescription + \"\\n\\nCOMPANY: \" + item.json.companyName + \"\\nROLE: \" + item.json.jobTitle + \"\\n\\nTailor this resume using the LaTeX template structure and write a cover letter after the separator.\"\n          }\n        ]\n      },\n      json: true\n    });\n\n    const content = response.choices[0].message.content;\n    const parts = content.split(\"----------\");\n    const latexResume = (parts[0] || \"\").trim();\n    const coverLetter = (parts[1] || \"\").trim();\n\n    results.push({\n      json: {\n        \"Date\": new Date().toISOString().split('T')[0],\n        \"Company\": item.json.companyName,\n        \"Role\": item.json.jobTitle,\n        \"Apply Link\": item.json.applyLink,\n        \"Status\": \"To Apply\",\n        \"resume\": latexResume,\n        \"coverLetter\": coverLetter\n      }\n    });\n  } catch (error) {\n    results.push({\n      json: {\n        \"Date\": new Date().toISOString().split('T')[0],\n        \"Company\": item.json.companyName || \"Error\",\n        \"Role\": item.json.jobTitle || \"Error\",\n        \"Apply Link\": item.json.applyLink || \"\",\n        \"Status\": \"Error\",\n        \"resume\": \"ERROR: \" + String(error),\n        \"coverLetter\": \"\"\n      }\n    });\n  }\n}\n\nreturn results;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        384,
+        0
+      ],
+      "id": "884ce45a-c7b4-4be1-9e37-78eb97628e0c",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\nconst items = $input.all();\nconst results = [];\n\nfor (const item of items) {\n  const resumeHtml = `\n    <html><body style=\"font-family: Arial, sans-serif; font-size: 11px; line-height: 1.4; margin: 40px;\">\n    <pre style=\"white-space: pre-wrap; font-family: Arial, sans-serif;\">${item.json.resume}</pre>\n    </body></html>`;\n\n  const coverHtml = `\n    <html><body style=\"font-family: Arial, sans-serif; font-size: 11px; line-height: 1.4; margin: 40px;\">\n    <pre style=\"white-space: pre-wrap; font-family: Arial, sans-serif;\">${item.json.coverLetter}</pre>\n    </body></html>`;\n\n  results.push({\n    json: {\n      ...item.json,\n      resumeHtml: resumeHtml,\n      coverLetterHtml: coverHtml\n    }\n  });\n}\n\nreturn results;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        704,
+        144
+      ],
+      "id": "0d970a45-cbdf-468e-8878-b9d0242d6b9d",
+      "name": "Code in JavaScript3"
+    },
+    {
+      "parameters": {
+        "operation": "get"
+      },
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        -752,
+        368
+      ],
+      "id": "6884d443-1cb9-45b2-a103-beb179e12163",
+      "name": "Get a document"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get a document",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript2": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Code in JavaScript3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript3": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a document": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "34c33897-4817-401e-940a-1f71c860dc66",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "653c2968924b2f39c274cb4d07dc9dc0ce59c7b25383a8964badc5b762b55da1"
+  },
+  "id": "jxSE3fbj7HYWgDqheKHds",
+  "tags": []
+}
